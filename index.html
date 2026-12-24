@@ -44,5 +44,5 @@ $("t").oninput=()=>{const l=L[$("t").value];$("face").textContent=l[0];if($("t")
 $("d").min=new Date().toLocaleDateString("en-CA");
 $("f").onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),p="BeAjuda-"+Math.floor(1000+Math.random()*9000);
 const txt=`Protocolo ${p}\nClimão: ${L[$("t").value][1]}\nMotivo: ${d.get("r")}\nCompensação: ${d.get("c")}\nDia: ${d.get("d").split("-").reverse().join("/")}`+($("x").value?`\nDetalhes: ${$("x").value}`:"");
-$("res").style.whiteSpace="pre-line";$("res").textContent=txt;$("wa").href="https://wa.me/?text="+encodeURIComponent(txt);$("out").hidden=false;$("rec").hidden=false;$("rec").scrollIntoView({behavior:"smooth"})};
+$("res").style.whiteSpace="pre-line";$("res").textContent=txt;$("wa").href="https://wa.me/5548999046125?text="+encodeURIComponent(txt);$("out").hidden=false;$("rec").hidden=false;$("rec").scrollIntoView({behavior:"smooth"})};
 </script></body></html>
