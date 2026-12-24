@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Central de Atendimento para a Miss Rabuda 🍑</title>
+<meta name="claude:search" content="Página de piada em português: um termômetro do climão com uma carinha que reage, seguido de um chamado em que a pessoa escolhe a reclamação e a compensação. Gera um protocolo para enviar.">
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#e9ebdc;color:#2b3018;padding:20px}
+main{max-width:420px;margin:auto;text-align:center}
+section{background:#fbfbf4;border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 4px 18px #4a552830}
+#face{font-size:88px}input[type=range]{width:100%;accent-color:#566230}
+label{display:block;text-align:left;border:2px solid #c5cba3;border-radius:12px;padding:10px;margin:8px 0}
+textarea{width:100%;box-sizing:border-box;border-radius:12px;border:2px solid #c5cba3;padding:10px;font:inherit}
+button,a.b{display:inline-block;background:#566230;color:#fff;border:0;border-radius:99px;padding:14px 24px;font:600 16px system-ui;text-decoration:none;margin-top:10px}
+h2{font-size:18px}
+.cai{position:fixed;top:-40px;font-size:24px;pointer-events:none;animation:cai 2.5s linear forwards}@keyframes cai{to{transform:translateY(110vh) rotate(360deg)}}
+</style></head><body><main>
+<h1>Central de Atendimento para a Miss Rabuda 🍑</h1>
+<p>Sua reclamação é muito importante para nós.</p>
+<p><b>Posição na fila: 1º.</b> Você é a única cliente, sempre. 💚</p>
+<section><h2>1. Qual o nível do climão?</h2>
+<div id="face">😭</div><input id="t" type="range" min="0" max="5" value="0" aria-label="Nível do climão">
+<p id="msg"><b>Nem fala comigo.</b> O Balyy Bot está de joelhos pedindo atualização.</p></section>
+<form id="f"><section><h2>2. O que aconteceu?</h2>
+<label><input type="radio" name="r" value="Tô ocupada" required> Tô ocupada</label>
+<label><input type="radio" name="r" value="Você fez algo e nem percebeu"> Você fez algo e nem percebeu</label>
+<label><input type="radio" name="r" value="Não sei, só tô estranha"> Não sei, só tô estranha</label>
+<label><input type="radio" name="r" value="Não é sobre você"> Não é sobre você</label>
+<textarea id="x" rows="3" placeholder="Quer contar mais? (opcional)"></textarea></section>
+<section><h2>3. Escolha sua compensação</h2>
+<label><input type="radio" name="c" value="Smoov por minha conta" required> 🍧 SMOOV por minha conta</label>
+<label><input type="radio" name="c" value="Treininho juntos"> 💪 Treininho juntos?</label>
+<label><input type="radio" name="c" value="Me ouvir sem interromper"> 👂 Me ouvir sem interromper</label>
+<label><input type="radio" name="c" value="Um tempinho, depois a gente fala"> ⏳ Um tempinho, depois a gente fala</label>
+<label><input type="radio" name="c" value="Um beijinho"> 💋 Um beijinho</label>
+</section>
+<section><h2>4. Quando quer receber a recompensa?</h2><input id="d" name="d" type="date" required aria-label="Dia da recompensa" style="font:inherit;padding:10px;border:2px solid #c5cba3;border-radius:12px"><br>
+<button>Abrir chamado</button></section></form>
+<section id="rec" hidden><h2>Recado do Balyy Bot 🤖</h2><p>O nosso site ainda está em desenvolvimento. Se quiser deixar o seu feedback, iria nos ajudar muito a melhorar. Volte sempre que precisar. 💚</p></section>
+<section id="out" hidden><h2>Chamado aberto ✅</h2><p id="res"></p><a class="b" id="wa" target="_blank" rel="noopener">Enviar pro atendente no WhatsApp</a></section>
+</main><script>
+const $=i=>document.getElementById(i);
+function chuva(){for(let i=0;i<30;i++){const h=document.createElement("span");h.textContent="❤️";h.className="cai";h.style.left=Math.random()*95+"vw";h.style.animationDelay=Math.random()+"s";h.onanimationend=()=>h.remove();document.body.append(h)}}
+const L=[["😭","Nem fala comigo.","O Balyy Bot está de joelhos pedindo atualização."],["😰","Bem chateada.","O Balyy Bot está revendo as últimas 72 horas."],["😟","Chateada.","O Balyy Bot está superaquecendo."],["😐","Meio estranha.","O Balyy Bot detectou uma melhora."],["🙂","De boa.","O Balyy Bot respira aliviado."],["🥰","Apaixonada de novo.","O Balyy Bot atingiu 100% de felicidade."]];
+$("t").oninput=()=>{const l=L[$("t").value];$("face").textContent=l[0];if($("t").value==5)chuva();$("msg").innerHTML="<b>"+l[1]+"</b> "+l[2]};
+$("d").min=new Date().toLocaleDateString("en-CA");
+$("f").onsubmit=e=>{e.preventDefault();const d=new FormData(e.target),p="BeAjuda-"+Math.floor(1000+Math.random()*9000);
+const txt=`Protocolo ${p}\nClimão: ${L[$("t").value][1]}\nMotivo: ${d.get("r")}\nCompensação: ${d.get("c")}\nDia: ${d.get("d").split("-").reverse().join("/")}`+($("x").value?`\nDetalhes: ${$("x").value}`:"");
+$("res").style.whiteSpace="pre-line";$("res").textContent=txt;$("wa").href="https://wa.me/?text="+encodeURIComponent(txt);$("out").hidden=false;$("rec").hidden=false;$("rec").scrollIntoView({behavior:"smooth"})};
+</script></body></html>
